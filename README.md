@@ -61,6 +61,7 @@ Rồi mở http://localhost:4000.
 |---|---|
 | `_posts/` | Các bài thơ |
 | `_layouts/`, `_includes/` | Khung giao diện |
+| `_includes/poem-list.html` | Danh sách thơ bên trái |
 | `assets/css/style.css` | Màu sắc, phông chữ |
 | `gioi-thieu.md` | Trang giới thiệu |
 | `_config.yml` | Tên trang, tác giả |

@@ -1,5 +1,5 @@
 ---
-title: "Những chiều cơn gió lạ"
+title: "Ngẫu Hứng Không Đề"
 date: 2014-01-07 17:33:00 +0700
 original_url: https://vnthienthu.blogspot.com/2014/01/blog-post.html
 ---

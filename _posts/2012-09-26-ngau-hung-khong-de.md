@@ -1,5 +1,5 @@
 ---
-title: "Chiếc đèn ngày hôm nọ"
+title: "Ngẫu Hứng Không Đề"
 date: 2012-09-26 00:19:00 +0700
 original_url: https://vnthienthu.blogspot.com/2012/09/blog-post.html
 ---

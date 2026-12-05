@@ -3,10 +3,9 @@ layout: default
 ---
 <article class="poem-page">
   <header class="poem-head">
-    <p class="kicker">{{ site.title }}</p>
+    <p class="kicker">{{ page.date | date: "%Y" }}</p>
     <h1 class="poem-title">{{ page.title }}</h1>
     {%- if page.dedication %}<p class="dedication">{{ page.dedication }}</p>{% endif %}
-    <p class="ornament" aria-hidden="true">〜 ❀ 〜</p>
   </header>
 
   <div class="poem">
@@ -22,11 +21,11 @@ layout: default
   </footer>
 
   <nav class="poem-pager">
-    {%- if page.previous %}
-    <a class="prev" href="{{ page.previous.url | relative_url }}"><span>← Bài trước</span>{{ page.previous.title }}</a>
-    {%- else %}<span></span>{% endif %}
     {%- if page.next %}
-    <a class="next" href="{{ page.next.url | relative_url }}"><span>Bài sau →</span>{{ page.next.title }}</a>
+    <a class="prev" href="{{ page.next.url | relative_url }}"><span>← Bài mới hơn</span>{{ page.next.title }}</a>
+    {%- else %}<span></span>{% endif %}
+    {%- if page.previous %}
+    <a class="next" href="{{ page.previous.url | relative_url }}"><span>Bài cũ hơn →</span>{{ page.previous.title }}</a>
     {%- endif %}
   </nav>
 </article>
