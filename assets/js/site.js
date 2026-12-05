@@ -5,59 +5,68 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- Twinkling stars and the occasional shooting star ---------- */
-  var canvas = $(".stars");
+  /* ---------- Falling cherry-blossom petals ---------- */
+  var canvas = $(".petals");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var stars = [], meteor = null, w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var petals = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var colors = ["#ffc9d8", "#f9b1c6", "#ffdbe5", "#f497b3"];
+    var spawn = function (anywhere) {
+      return {
+        x: Math.random() * w,
+        y: anywhere ? Math.random() * h : -20,
+        r: Math.random() * 5 + 5,
+        vy: Math.random() * .5 + .35,
+        vx: Math.random() * .4 + .15,
+        rot: Math.random() * Math.PI * 2,
+        vr: (Math.random() - .5) * .03,
+        flip: Math.random() * Math.PI * 2,
+        sway: Math.random() * 1.5 + .5,
+        c: colors[Math.floor(Math.random() * colors.length)]
+      };
+    };
     var resize = function () {
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.round((w * h) / 5200);
-      stars = [];
-      for (var i = 0; i < count; i++) {
-        stars.push({
-          x: Math.random() * w,
-          y: Math.pow(Math.random(), 1.4) * h,
-          r: Math.random() * 1.1 + .25,
-          a: Math.random() * .6 + .3,
-          s: Math.random() * .002 + .0006,
-          p: Math.random() * Math.PI * 2
-        });
-      }
+      var count = Math.min(42, Math.round(w / 34));
+      petals = [];
+      for (var i = 0; i < count; i++) petals.push(spawn(true));
     };
-    var draw = function (t) {
+    var drawPetal = function (p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.abs(Math.cos(p.flip)) * .6 + .4);
+      ctx.beginPath();
+      ctx.moveTo(0, -p.r);
+      ctx.bezierCurveTo(p.r * .9, -p.r * .6, p.r * .7, p.r * .7, 0, p.r);
+      ctx.bezierCurveTo(-p.r * .7, p.r * .7, -p.r * .9, -p.r * .6, 0, -p.r);
+      ctx.fillStyle = p.c;
+      ctx.globalAlpha = .85;
+      ctx.fill();
+      ctx.restore();
+    };
+    var t = 0;
+    var tick = function () {
+      t += 1;
       ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < stars.length; i++) {
-        var st = stars[i];
-        var alpha = reduceMotion ? st.a : st.a * (.55 + .45 * Math.sin(t * st.s + st.p));
-        ctx.beginPath();
-        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
-        ctx.fillStyle = "rgba(255, 248, 230," + alpha.toFixed(3) + ")";
-        ctx.fill();
-      }
-      if (!reduceMotion) {
-        if (!meteor && Math.random() < .0025) {
-          meteor = { x: Math.random() * w * .7 + w * .1, y: Math.random() * h * .3, life: 0 };
+      for (var i = 0; i < petals.length; i++) {
+        var p = petals[i];
+        if (!reduceMotion) {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin((t + i * 40) / 90) * .35 * p.sway;
+          p.rot += p.vr;
+          p.flip += .02;
+          if (p.y > h + 20 || p.x > w + 20) { petals[i] = spawn(false); petals[i].x = Math.random() * w * 1.1 - w * .2; }
         }
-        if (meteor) {
-          meteor.life += 1;
-          var len = 90, mx = meteor.x + meteor.life * 7, my = meteor.y + meteor.life * 3;
-          var g = ctx.createLinearGradient(mx, my, mx - len, my - len * .43);
-          var fade = Math.max(0, 1 - meteor.life / 55);
-          g.addColorStop(0, "rgba(255, 245, 220," + fade + ")");
-          g.addColorStop(1, "rgba(255, 245, 220, 0)");
-          ctx.strokeStyle = g; ctx.lineWidth = 1.4;
-          ctx.beginPath(); ctx.moveTo(mx, my); ctx.lineTo(mx - len, my - len * .43); ctx.stroke();
-          if (fade === 0) meteor = null;
-        }
-        requestAnimationFrame(draw);
+        drawPetal(p);
       }
+      if (!reduceMotion) requestAnimationFrame(tick);
     };
     resize();
     window.addEventListener("resize", resize);
-    requestAnimationFrame(draw);
+    requestAnimationFrame(tick);
   }
 
   /* ---------- Poem list drawer ---------- */
@@ -144,7 +153,7 @@
       if (opener) opener.focus({ preventScroll: true });
     };
 
-    $$(".lantern").forEach(function (card) {
+    $$(".toc-item > a").forEach(function (card) {
       card.addEventListener("click", function (e) {
         if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
         e.preventDefault();

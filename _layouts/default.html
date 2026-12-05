@@ -4,17 +4,12 @@
   {% include head.html %}
 </head>
 <body class="layout-{{ page.layout }}">
-  {% include sky-lantern-defs.svg %}
-  <div class="sky" aria-hidden="true">
-    <canvas class="stars"></canvas>
-    <div class="cloud c1"></div><div class="cloud c2"></div><div class="cloud c3"></div>
-    <div class="horizon"></div>
-    <div class="far-lanterns">
-      {%- for i in (1..7) %}<span class="far f{{ i }}">{% include sky-lantern.svg v="c" %}</span>{% endfor %}
-    </div>
+  <div class="scene" aria-hidden="true">
+    <span class="glow g1"></span><span class="glow g2"></span><span class="glow g3"></span>
+    <img class="branch b-left" src="{{ '/assets/img/branch.svg' | relative_url }}" alt="">
+    <img class="branch b-right" src="{{ '/assets/img/branch.svg' | relative_url }}" alt="">
+    <canvas class="petals"></canvas>
   </div>
-
-  <div class="moon-layer" aria-hidden="true"><div class="moon"><span class="halo"></span></div></div>
 
   <header class="topbar">
     <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
