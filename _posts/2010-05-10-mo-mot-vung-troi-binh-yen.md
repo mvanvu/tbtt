@@ -24,7 +24,7 @@ Mắt đưa quanh chốn lạ chỉ đôi người
 Rồi nhắm chặt kìm lòng không rơi lệ
 Mở ánh quang giây lát chẳng còn chi
 
-Hạnh phúc thay cho đều giản dị
+Hạnh phúc thay cho điều giản dị
 Nếu một ngày đời tôi như mộng mị
 Người con gái kia rốt cuộc sẽ là ai
 Để tương lai tôi không còn mờ ảo
@@ -34,7 +34,7 @@ Thế nhân vốn chẳng có chỗ bình yên
 Nơi vùng trời không bao giờ tìm được
 Dấu chân đi chỉ là cát bụi mờ phai
 
-Nếu một ngày giống như đều vọng tưởng
+Nếu một ngày giống như điều vọng tưởng
 Bức tranh kia có hai kẻ kề vai
 Em là ai tôi cũng là người còn lại
 Nói lên đi tiếng nói của lòng nhau

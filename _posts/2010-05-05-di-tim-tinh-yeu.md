@@ -4,9 +4,9 @@ date: 2010-05-05 21:44:00 +0700
 original_url: https://vnthienthu.blogspot.com/2010/05/i-tim-tinh-yeu_05.html
 ---
 
-Ta muốn nhìn vào thực tại từ sâu thẩm
+Ta muốn nhìn vào thực tại từ sâu thẳm
 có thứ tình nào yêu bằng động lực liên hồi
-vượt qua những thăng trầm bên ngưỡng cữa
+vượt qua những thăng trầm bên ngưỡng cửa
 sống dây dưa với vật chất kim tiền
 
 Luôn từng nghĩ đó là điều không thể
@@ -15,7 +15,7 @@ nên tất cả điều mà ta thầm nghĩ
 có thực không với hiện tại bản thân.
 
 Như bước qua thế cảnh muôn trùng
-ta thấy được nổi niềm người niếm trải
+ta thấy được nỗi niềm người nếm trải
 một thế giới và một tương lai
 một tình yêu trên đà sự sống
 
@@ -35,6 +35,6 @@ em là ai giữa chốn phong trần dục vọng
 xin viết lên câu nói trong tận đáy lòng
 
 Cho đến khi không còn gì thấy được
-cũng là lút ta phải trở về
+cũng là lúc ta phải trở về
 và nhìn em trong vòng đời lao lực
 nói đi em tiếng nói của lòng em.

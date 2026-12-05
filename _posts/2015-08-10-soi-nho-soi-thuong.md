@@ -5,13 +5,13 @@ original_url: https://vnthienthu.blogspot.com/2015/08/soi-nho-soi-thuong.html
 ---
 
 Bước trong bước cuộc đời
-Khơi lòng người ãm đạm
+Khơi lòng người ảm đạm
 Soi vào dòng tâm trạng
 Tương lai thời tóc tan.
 
 Hoang mang hóa sóng biển
 Trôi dạt về muôn phương
-Trước bảo táp quay cuồng
+Trước bão táp quay cuồng
 Đoạn trường tình ly biệt.
 
 Trôi về nơi khắc nghiệt
@@ -31,7 +31,7 @@ Mộng mị từng vẽ ra
 
 Trong một kiếp đời ta
 Bao nhiêu là hàm tiếu
-Bao nhiêu đều mộng ảo
+Bao nhiêu điều mộng ảo
 Tan theo cát bụi dày
 
 Con tim thời tuổi trẻ

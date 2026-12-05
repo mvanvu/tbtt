@@ -31,7 +31,7 @@ Nghe chạnh lòng khi dừng chuyến xe đi
 
 Ghé vào nơi để nghĩ suy
 Cũng là lúc ta cần suy nghĩ
-Về những chuổi ngày đã qua
+Về những chuỗi ngày đã qua
 Và về mái nhà quê ngoại
 
 Ve kêu nghe buồn khắc khoải

@@ -7,7 +7,7 @@ original_url: https://vnthienthu.blogspot.com/2010/05/canh-thu-mau-hoa-phuong.ht
 Cho tôi hỏi một điều về ngày thơ nắng hạ
 Những ngày hè phượng có còn rụng hoa
 Còn hàng cây xanh chen lá vàng to nhỏ
-Em gái ngày xưa bóng tỏ trên nẽo đường về
+Em gái ngày xưa bóng tỏ trên nẻo đường về
 
 Có những cơn mê tiếng ve buồn khắc khoải
 Buổi chia tay nghe mưa rơi rụng bên ngoài
@@ -15,14 +15,14 @@ Bao ngày ta hao mòn trong thời gian đợi
 Cho hôm nay ta cảm thấy những u hoài
 
 Tháng năm dài còn ai trong đời thực tại
-Có còn ai khoản khắc đời thong thả
+Có còn ai khoảnh khắc đời thong thả
 Hay bơ vơ trong kiếp sống xa nhà
 Để ươm mầm cho một ngày hoa nở rộ
 
 Có những phút giây nghe sao rầm rộ
 Kiếp rong chơi trong mấy độ hè về
 Nhặt hoa rơi khi ve sầu lên tiếng
-Tiếc thương hoa mau héo rủ tàn phai
+Tiếc thương hoa mau héo rũ tàn phai
 
 Cho tôi hỏi phút giây nào người còn nhớ
 Mái trường xưa đã rủ bóng xanh màu
@@ -40,7 +40,7 @@ Một ngày kia trở về ta đối mặt
 Bước cùng trên những chuỗi ngày long đong
 
 Cho tôi hỏi phút giây nào là quan trọng
-Trong thế giới len lõi của mỗi người
+Trong thế giới len lỏi của mỗi người
 Trong cơn mê ai còn đang mơ ngủ
 Có thấy mình như một tấm gương soi
 
@@ -51,8 +51,8 @@ Gửi về phương xa bằng tiếng nói tim ta
 
 Dù biết bao sóng gió với phong ba
 Đầy chông gai trên đường tương lai trắc trở
-Không quãng công bao ngày chung nhịp thở
-Chỉ sợ thời gian lắp dần trong nghĩ suy
+Không quản công bao ngày chung nhịp thở
+Chỉ sợ thời gian lấp dần trong nghĩ suy
 
 Kể từ ngày ta uống chén chia ly
 Bạn bè nay giờ mỗi người mỗi hướng
@@ -61,10 +61,10 @@ Chỉ còn cánh hoa nghe lạnh lùng sương mai
 
 Cũng từ ngày quay bước chia tay
 Tình thầy trò bạn bè thêm thắt chặt
-Nhặc cánh hoa ép thành dòng lưu bút
-Nuốt tâm tư theo những chuổi ngày long đong.
+Nhặt cánh hoa ép thành dòng lưu bút
+Nuốt tâm tư theo những chuỗi ngày long đong.
 
-Thôi! những lút triền miên trong giấc mộng
+Thôi! những lúc triền miên trong giấc mộng
 Gọi tên ai nghe xao xuyến chạnh lòng
 Nhưng thời gian không bao giờ trở lại
-Xin cho tôi ngắm lại những chuổi ngày vui.
+Xin cho tôi ngắm lại những chuỗi ngày vui.

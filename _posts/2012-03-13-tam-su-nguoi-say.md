@@ -16,7 +16,7 @@ tình nghĩa cạn rồi không rót lại được đâu
 
 bạn kể tôi nghe về cuộc đời hiu quạnh
 tôi lặng im thốt tiếng chia buồn
-uống đi bạn khi rượu còn nóng hỏi
+uống đi bạn khi rượu còn nóng hổi
 rượu nguội rồi như lòng bạn đã lạnh băng
 
 tôi kể bạn nghe về thú đam mê trầm lặng

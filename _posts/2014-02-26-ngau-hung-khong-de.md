@@ -5,19 +5,19 @@ original_url: https://vnthienthu.blogspot.com/2014/02/blog-post.html
 ---
 
 Con phố nhỏ người vội vàng bước mỏi
-Khi giấc mơ còn chưa tỏ nổi niềm
+Khi giấc mơ còn chưa tỏ nỗi niềm
 Khi đam mê cõi lòng không kìm chặt
-Bước chân đi không ngoản mặt ngước nhìn
+Bước chân đi không ngoảnh mặt ngước nhìn
 
 Người lặng bước từng cơn hiu quạnh
 Ánh bình minh còn mát lạnh từng hồi
-Nhưng hoàng hôn mang nổi buồn sâu thẩm
+Nhưng hoàng hôn mang nỗi buồn sâu thẳm
 Là tâm thư theo năm tháng gửi về
 
 Là tình yêu người tìm ngày hôm nọ
 Phút yêu đầu theo làn gió mà trôi
 Thôi chia biệt những ngày không trói buộc
-Cũng là lúc bơ vơ những nẽo về
+Cũng là lúc bơ vơ những nẻo về
 
 Người đi tìm về phương trời lạ
 Gạt gian truân quên mất ưu phiền

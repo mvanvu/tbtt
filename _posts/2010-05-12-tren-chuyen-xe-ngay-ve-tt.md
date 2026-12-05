@@ -4,23 +4,23 @@ date: 2010-05-12 00:05:00 +0700
 original_url: https://vnthienthu.blogspot.com/2010/05/tren-chuyen-xe-ngay-ve-tt.html
 ---
 
-Xe cứ chạy dài hoài không xiếc
+Xe cứ chạy dài hoài không xiết
 Biết khi nào dừng bến bên kia
-Lòng hồi hợp đợi chờ từng giây phút
+Lòng hồi hộp đợi chờ từng giây phút
 mắt nhắm chặt quên thời gian dần bỏ lại
 
 Tôi nằm mơ thấy tương lai phía trước
 Bước đi quanh không hiểu mình đâu mất
-Không thể hiểu sao vẫn còn hiu hắc
-Chắc là khi đến nổi thăng trầm
+Không thể hiểu sao vẫn còn hiu hắt
+Chắc là khi đến nỗi thăng trầm
 
 Thật lặng im mà lòng sâu đậm
-Đứng vững chân sao vẫn thấy lung lai
+Đứng vững chân sao vẫn thấy lung lay
 Tôi là ai trong thế giới tương lai
 Không thể thấy vì mình chưa hiểu được
 
 Trên chiếc ghế tôi gục gà gục gựa
-Băng đường sốc giậc mình thức tỉnh
+Băng đường xóc giật mình thức tỉnh
 Khi mở mắt nhìn đời như đang chạy
 Như mỗi chiều những đám mây bay
 

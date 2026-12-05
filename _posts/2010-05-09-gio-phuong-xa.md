@@ -4,18 +4,18 @@ date: 2010-05-09 00:06:00 +0700
 original_url: https://vnthienthu.blogspot.com/2010/05/gio-phuong-xa.html
 ---
 
-Vẫn chiếc bóng năm nào lẫn quẫn
+Vẫn chiếc bóng năm nào lẩn quẩn
 Vẫn nhành cây đong đưa theo từng nhịp gió
 Vẫn âu lo vẫy vùng trong tư tưởng
 Ngỡ con đò vắng khách sang sông
 
-Cánh hoa hồng phấp phơi theo làn gió
+Cánh hoa hồng phấp phới theo làn gió
 Lời ca đó còn sầu nữa hay không
 Ai còn đây nghe lời người tâm sự
-Phút tâm tư ủ rủ buổi chiều tà
+Phút tâm tư ủ rũ buổi chiều tà
 
 Ở đây có nắng có đóa hoa vừa chớm nở
-Có giấc mơ và nổi nhớ vẫn còn
+Có giấc mơ và nỗi nhớ vẫn còn
 Có hồn ai hao mòn theo ngày tháng
 Gió phương xa thổi đến những lời ca
 

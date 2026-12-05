@@ -5,7 +5,7 @@ original_url: https://vnthienthu.blogspot.com/2010/05/ngay-tan.html
 ---
 
 Ngày trái đất ngừng quay
-Lá khô cần rơi rớt
+Lá khô cằn rơi rớt
 Mây ngừng bay gió ngừng thổi
 Cánh hoa rơi tàn theo những ngày đông
 
@@ -17,19 +17,19 @@ Không có ngày và đêm
 Tất cả tan biến trong không gian
 Thời tiết khắc nghiệt
 Không khí nóng dần
-Thế giới khô cần và đang chết
+Thế giới khô cằn và đang chết
 
-Những tiếng khóc than mõi mệt
+Những tiếng khóc than mỏi mệt
 Tư tưởng vẫn còn đây
-Là tâm linh của người lẫn quẫn
-Hay linh hồn kẽ đã ra đi
+Là tâm linh của người lẩn quẩn
+Hay linh hồn kẻ đã ra đi
 
 Chưa kịp tiếng yêu em
 Trái đất đã lụy tàn
-Chưa ngắm hết nhung nhan
+Chưa ngắm hết dung nhan
 Đã lụy tàn theo làn khói
 
-Cánh chim mõi mệt rã rời
+Cánh chim mỏi mệt rã rời
 Lá rơi rơi từng nhịp
 Nước mắt rưng rưng
 Thân xác hao gầy

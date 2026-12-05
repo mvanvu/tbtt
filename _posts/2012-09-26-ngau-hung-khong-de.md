@@ -15,18 +15,18 @@ Chiếc đèn giờ hiu quạnh
 Vì người giờ nơi đâu
 
 Như một người điên dại
-Bơ vơ lẫn tránh đời
+Bơ vơ lẩn tránh đời
 Cố tìm thời gian lại
 Chỉ tìm được hư vô
 
 Chiếc đèn giờ thô sơ
 Giữa phố thị đông người
 Như soi đường từng bước
-Trên chiếc nến dịu kỳ
+Trên chiếc nến diệu kỳ
 
-Bước chân không ngừng nghĩ
+Bước chân không ngừng nghỉ
 Tim cứ đập liên hồi
-Đôi tay run bần bậc
+Đôi tay run bần bật
 Đôi mắt nhìn đăm đăm
 
 Hoàng hôn còn bình lặng
@@ -36,7 +36,7 @@ Người đi còn hiu quạnh
 
 Con phố chiều lặng lẽ
 Cơn mưa chiều rơi nhẹ
-Chiếc đèn giờ trơ trội
+Chiếc đèn giờ trơ trọi
 Đợi trăng về đêm thâu
 
 Hôm nay và hôm ấy

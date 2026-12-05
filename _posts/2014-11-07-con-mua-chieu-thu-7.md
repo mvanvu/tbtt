@@ -11,7 +11,7 @@ Kết nối chuyện xa xăm
 
 Như âm thầm hồi tưởng
 Ký ức của ngày nào
-Lữ khách buồn ão não
+Lữ khách buồn ảo não
 Bóng chiều đẫm sắc mây
 
 Hôm nay và hôm ấy
