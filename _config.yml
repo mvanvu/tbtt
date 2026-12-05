@@ -1,0 +1,31 @@
+title: Tự Bút Thi Tập
+tagline: Gió Phương Xa
+description: Tự Bút Thi Tập — tuyển tập thơ của Vũ Giáo Chủ, từ "Gió Phương Xa" (vnthienthu.blogspot.com).
+author: Vũ Giáo Chủ
+lang: vi
+locale: vi_VN
+timezone: Asia/Ho_Chi_Minh
+url: https://mvanvu.github.io
+baseurl: /tbtt
+
+permalink: /:year/:month/:title/
+excerpt_separator: "\n\n"
+markdown: kramdown
+kramdown:
+  input: GFM
+  hard_wrap: true
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+  - jekyll-sitemap
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: poem }
+
+exclude:
+  - README.md
+  - _templates
+  - Gemfile
+  - Gemfile.lock

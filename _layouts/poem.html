@@ -1,0 +1,32 @@
+---
+layout: default
+---
+<article class="poem-page">
+  <header class="poem-head">
+    <p class="kicker">{{ site.title }}</p>
+    <h1 class="poem-title">{{ page.title }}</h1>
+    {%- if page.dedication %}<p class="dedication">{{ page.dedication }}</p>{% endif %}
+    <p class="ornament" aria-hidden="true">〜 ❀ 〜</p>
+  </header>
+
+  <div class="poem">
+    {{ content }}
+  </div>
+
+  <footer class="poem-foot">
+    <p class="signature">{{ page.author | default: site.author }}</p>
+    <p class="written">
+      Sáng tác <time datetime="{{ page.date | date_to_xmlschema }}">{% include vn-date.html date=page.date %}</time>
+      {%- if page.place %} · {{ page.place }}{% endif %}
+    </p>
+  </footer>
+
+  <nav class="poem-pager">
+    {%- if page.previous %}
+    <a class="prev" href="{{ page.previous.url | relative_url }}"><span>← Bài trước</span>{{ page.previous.title }}</a>
+    {%- else %}<span></span>{% endif %}
+    {%- if page.next %}
+    <a class="next" href="{{ page.next.url | relative_url }}"><span>Bài sau →</span>{{ page.next.title }}</a>
+    {%- endif %}
+  </nav>
+</article>

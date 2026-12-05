@@ -1,0 +1,29 @@
+---
+layout: default
+title: Tự Bút Thi Tập
+---
+<section class="hero">
+  <span class="seal seal-lg" aria-hidden="true"><span>TB</span><span>TT</span></span>
+  <h1 class="hero-title">{{ site.title }}</h1>
+  <p class="hero-sub">Gió phương xa · thơ {{ site.author }}</p>
+  <p class="hero-count">{{ site.posts.size }} bài thơ · {{ site.posts.last.date | date: "%Y" }} – {{ site.posts.first.date | date: "%Y" }}</p>
+</section>
+
+<div class="search">
+  <input id="poem-search" type="search" placeholder="Tìm bài thơ theo tên hoặc câu thơ…" aria-label="Tìm bài thơ" autocomplete="off">
+</div>
+
+<section class="poem-grid" id="poem-grid">
+  {%- for post in site.posts %}
+  {%- assign lines = post.excerpt | strip_html | strip | newline_to_br | split: "<br />" %}
+  <a class="poem-card" href="{{ post.url | relative_url }}" data-search="{{ post.title | downcase | escape }} {{ post.content | strip_html | normalize_whitespace | downcase | escape }}">
+    <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m.%Y" }}</time>
+    <h2>{{ post.title }}</h2>
+    <p class="excerpt">
+      {%- for l in lines limit: 4 %}{{ l | strip }}{% unless forloop.last %}<br>{% endunless %}{% endfor -%}
+    </p>
+    <span class="read-more">Đọc tiếp</span>
+  </a>
+  {%- endfor %}
+</section>
+<p class="no-result" id="no-result" hidden>Không tìm thấy bài thơ nào.</p>
