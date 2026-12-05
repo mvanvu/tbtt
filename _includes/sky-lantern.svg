@@ -1,0 +1,7 @@
+<svg class="sl-svg" viewBox="0 0 80 112" aria-hidden="true">
+  <path d="M15 9Q40 1 65 9L72 84Q40 95 8 84Z" fill="url(#sl-{{ include.v | default: 'a' }})"/>
+  <path d="M29 5L25 90M51 5L55 90M40 3V92" stroke="#7a2e18" stroke-opacity=".18" stroke-width="1.2" fill="none"/>
+  <path d="M15 9Q40 1 65 9" stroke="#fff3cf" stroke-opacity=".35" stroke-width="1.5" fill="none"/>
+  <ellipse cx="40" cy="86" rx="31" ry="6" fill="#5a2214" fill-opacity=".45"/>
+  <ellipse class="sl-flame" cx="40" cy="97" rx="4.5" ry="8" fill="#fff4c2"/>
+</svg>

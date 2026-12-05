@@ -39,6 +39,7 @@ a { color: inherit; text-decoration: none; }
     linear-gradient(180deg, var(--night-0) 0%, var(--night-1) 35%, var(--night-2) 75%, var(--night-3) 100%);
 }
 .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+.moon-layer { position: absolute; z-index: -1; top: 0; left: 0; right: 0; height: 100vh; overflow: hidden; pointer-events: none; }
 .moon {
   position: absolute; top: 9vh; right: 11vw; width: clamp(90px, 13vw, 170px); aspect-ratio: 1; border-radius: 50%;
   background:
@@ -125,44 +126,72 @@ a { color: inherit; text-decoration: none; }
 }
 .search input::placeholder { color: var(--text-3); font-style: italic; }
 
-/* ---------- Lantern collection ---------- */
-.collection { max-width: 72rem; margin: 0 auto; padding: 2rem clamp(1.25rem, 4vw, 2.5rem) 2rem; scroll-margin-top: 4rem; }
-.collection-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 1.5rem; }
-.collection-head h2 { margin: 0; font: 700 2.6rem/1.1 var(--script); color: var(--moon); }
-.collection-head .search { width: min(100%, 22rem); }
-.lantern-year { margin-top: 2.25rem; }
-.lantern-year h3 { display: flex; align-items: center; gap: 1rem; margin: 0 0 1.1rem; font: 500 1.4rem/1 var(--serif); color: var(--gold); }
-.lantern-year h3::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, var(--glass-line), transparent); }
-.lantern-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1.1rem; }
+/* ---------- Floating sky lanterns ---------- */
+.collection { max-width: 76rem; margin: 0 auto; padding: 3rem clamp(1rem, 4vw, 2.5rem) 4rem; scroll-margin-top: 3rem; }
+.collection-head { display: flex; flex-direction: column; align-items: center; gap: .4rem; margin-bottom: 4.5rem; text-align: center; }
+.collection-head h2 { margin: 0; font: 700 clamp(2.4rem, 6vw, 3.4rem)/1.1 var(--script); color: var(--moon); text-shadow: 0 0 24px rgba(253, 243, 216, .25); }
+.collection-head p { margin: 0 0 1.2rem; font: italic 1.1rem var(--serif); color: var(--text-3); }
+.collection-head .search { width: min(100%, 20rem); background: rgba(10, 13, 36, .35); border-color: rgba(245, 201, 122, .14); }
+
+.lanterns { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; gap: 3.5rem 2.2rem; padding: 0 1rem; }
 .lantern {
-  position: relative; display: flex; flex-direction: column; gap: .3rem; overflow: hidden;
-  padding: 1.35rem 1.4rem 1.3rem; border-radius: 18px; border: 1px solid rgba(179, 174, 211, .14);
-  background: linear-gradient(160deg, rgba(30, 34, 82, .55), rgba(10, 13, 36, .6));
-  backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-  transition: transform .35s ease, border-color .35s ease, box-shadow .35s ease;
+  --s: 1; --dy: 0px; --dx: 0px; --d: 8s; --dl: 0s;
+  position: relative; display: flex; flex-direction: column; align-items: center;
+  width: calc(6.5rem * var(--s) + 4rem); translate: var(--dx) var(--dy);
+  text-align: center; outline: none;
 }
-.lantern::before {
-  content: ""; position: absolute; inset: -40% -20% auto auto; width: 70%; aspect-ratio: 1; border-radius: 50%;
-  background: radial-gradient(circle, rgba(245, 201, 122, .22), transparent 65%);
-  opacity: .35; transition: opacity .35s ease;
+.lantern .lamp {
+  position: relative; display: block; width: calc(64px * var(--s));
+  animation: float var(--d) ease-in-out var(--dl) infinite;
+  transition: filter .5s ease;
+  filter: drop-shadow(0 0 calc(14px * var(--s)) rgba(255, 170, 80, .55)) drop-shadow(0 0 calc(40px * var(--s)) rgba(255, 140, 60, .25));
 }
-.lantern:hover, .lantern:focus-visible {
-  transform: translateY(-4px); border-color: rgba(245, 201, 122, .45);
-  box-shadow: 0 0 0 1px rgba(245, 201, 122, .1), 0 18px 50px -18px rgba(245, 180, 90, .45);
+.lantern .lamp::before {
+  content: ""; position: absolute; left: 50%; top: 55%; width: 260%; aspect-ratio: 1; translate: -50% -50%;
+  border-radius: 50%; background: radial-gradient(circle, rgba(255, 180, 90, .16), transparent 62%);
+  pointer-events: none; transition: opacity .5s; opacity: .7;
 }
-.lantern:hover::before { opacity: 1; }
-.lamp {
-  position: absolute; top: 1.2rem; right: 1.2rem; width: 8px; height: 8px; border-radius: 50%;
-  background: var(--gold); box-shadow: 0 0 10px 3px rgba(245, 201, 122, .55);
-  animation: flicker 3.5s ease-in-out infinite;
+.sl-svg { position: relative; display: block; width: 100%; height: auto; overflow: visible; }
+.sl-flame { animation: flame 1.6s ease-in-out infinite alternate; transform-origin: 40px 100px; }
+@keyframes flame { from { opacity: .75; transform: scale(.9, .85); } to { opacity: 1; transform: scale(1.05, 1.1); } }
+@keyframes float {
+  0%, 100% { transform: translate(0, 0) rotate(-2.5deg); }
+  35% { transform: translate(3px, -14px) rotate(1.5deg); }
+  70% { transform: translate(-3px, -6px) rotate(2.5deg); }
 }
-.lantern:nth-child(3n) .lamp { animation-delay: -1.2s; }
-.lantern:nth-child(5n) .lamp { animation-delay: -2.3s; }
-@keyframes flicker { 0%, 100% { opacity: .9; } 45% { opacity: .55; } 50% { opacity: 1; } 70% { opacity: .75; } }
-.lantern time { font-size: .74rem; color: var(--text-3); letter-spacing: .02em; }
-.lantern h4 { margin: .1rem 0 .35rem; padding-right: 1rem; font: 600 1.5rem/1.2 var(--serif); color: var(--moon); }
-.lantern p { margin: 0; font: italic 400 1.02rem/1.6 var(--serif); color: var(--text-2); }
+.l-title {
+  margin-top: 1.1rem; max-width: 100%; font: italic 500 1.22rem/1.25 var(--serif); color: rgba(236, 230, 246, .82);
+  text-shadow: 0 0 12px rgba(4, 6, 15, .9); transition: color .4s, text-shadow .4s;
+}
+.l-date { margin-top: .2rem; font: 300 .7rem var(--sans); letter-spacing: .12em; color: var(--text-3); opacity: 0; transition: opacity .4s; }
+.lantern:hover .lamp, .lantern:focus-visible .lamp {
+  filter: brightness(1.18) drop-shadow(0 0 calc(22px * var(--s)) rgba(255, 190, 100, .85)) drop-shadow(0 0 calc(70px * var(--s)) rgba(255, 150, 70, .45));
+}
+.lantern:hover .lamp::before, .lantern:focus-visible .lamp::before { opacity: 1; }
+.lantern:hover .l-title, .lantern:focus-visible .l-title { color: var(--gold); text-shadow: 0 0 18px rgba(245, 201, 122, .45); }
+.lantern:hover .l-date, .lantern:focus-visible .l-date { opacity: 1; }
 .empty { text-align: center; padding: 2rem; font: italic 1.1rem var(--serif); color: var(--text-3); }
+
+/* distant lanterns drifting up through the sky */
+.far-lanterns .far {
+  position: absolute; bottom: -80px; width: 14px; opacity: 0;
+  filter: blur(.4px) drop-shadow(0 0 6px rgba(255, 170, 80, .8));
+  animation: rise linear infinite;
+}
+.far-lanterns .f1 { left: 8%;  width: 12px; animation-duration: 70s;  animation-delay: -5s; }
+.far-lanterns .f2 { left: 22%; width: 9px;  animation-duration: 95s;  animation-delay: -40s; }
+.far-lanterns .f3 { left: 37%; width: 15px; animation-duration: 80s;  animation-delay: -62s; }
+.far-lanterns .f4 { left: 55%; width: 10px; animation-duration: 105s; animation-delay: -20s; }
+.far-lanterns .f5 { left: 68%; width: 13px; animation-duration: 75s;  animation-delay: -50s; }
+.far-lanterns .f6 { left: 83%; width: 8px;  animation-duration: 110s; animation-delay: -85s; }
+.far-lanterns .f7 { left: 93%; width: 11px; animation-duration: 88s;  animation-delay: -30s; }
+@keyframes rise {
+  0% { transform: translate(0, 0); opacity: 0; }
+  8% { opacity: .75; }
+  50% { transform: translate(30px, -55vh); }
+  85% { opacity: .5; }
+  100% { transform: translate(-10px, -115vh); opacity: 0; }
+}
 
 /* ---------- Lantern box (poem) ---------- */
 .poem-page { max-width: 44rem; margin: 0 auto; padding: 5.5rem clamp(1rem, 4vw, 2rem) 1rem; }
@@ -289,6 +318,10 @@ body.drawer-open .drawer { transform: none; box-shadow: -30px 0 80px rgba(0, 0, 
   .lb-prev { left: calc(50% - 3.75rem); }
   .lb-next { right: calc(50% - 3.75rem); }
   .pager { grid-template-columns: 1fr; }
+  .lanterns { gap: 3rem 1.25rem; padding: 0; }
+  .lantern { width: calc(5rem * var(--s) + 3rem); translate: calc(var(--dx) * .12) calc(var(--dy) * .4); }
+  .lantern .lamp { width: calc(52px * var(--s)); }
+  .l-title { font-size: 1.08rem; }
   .pager .next { grid-column: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
@@ -300,3 +333,4 @@ body.drawer-open .drawer { transform: none; box-shadow: -30px 0 80px rgba(0, 0, 
   .lantern-box { box-shadow: none; border: 0; background: none; }
   .poem, .poem-title, .signature { color: #000; text-shadow: none; }
 }
+@media (hover: none) { .l-date { opacity: .8; } }
