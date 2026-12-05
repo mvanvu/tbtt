@@ -1,0 +1,15 @@
+{%- assign p = include.poem -%}
+<article class="lantern-box">
+  <div class="hanging" aria-hidden="true">{% include lantern.svg %}</div>
+  <header class="box-head">
+    <p class="eyebrow">{{ p.date | date: "%Y" }}</p>
+    <{{ include.tag | default: 'h1' }} class="poem-title">{{ p.title }}</{{ include.tag | default: 'h1' }}>
+    {%- if p.dedication %}<p class="dedication">{{ p.dedication }}</p>{% endif %}
+    <span class="divider" aria-hidden="true"></span>
+  </header>
+  <div class="poem">{{ p.content }}</div>
+  <footer class="box-foot">
+    <p class="signature">{{ p.author | default: site.author }}</p>
+    <p class="written">Sáng tác <time datetime="{{ p.date | date_to_xmlschema }}">{% include vn-date.html date=p.date %}</time>{% if p.place %} · {{ p.place }}{% endif %}</p>
+  </footer>
+</article>

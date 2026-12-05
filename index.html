@@ -2,44 +2,55 @@
 layout: default
 title: Tự Bút Thi Tập
 ---
-{%- assign latest = site.posts.first %}
 <section class="hero">
-  <p class="kicker">Tuyển tập thơ</p>
+  <p class="eyebrow">Tuyển tập thơ</p>
   <h1 class="hero-title">{{ site.title }}</h1>
   <p class="hero-sub">Gió phương xa · thơ {{ site.author }}</p>
-  <p class="hero-count">{{ site.posts.size }} bài thơ · {{ site.posts.last.date | date: "%Y" }} – {{ latest.date | date: "%Y" }}</p>
+  <blockquote class="hero-verse">
+    Ta mong ngày trời tan mây tạnh<br>
+    Gió phương xa mát lạnh gọi về
+  </blockquote>
+  <a class="scroll-cue" href="#tho">{{ site.posts.size }} bài thơ <span aria-hidden="true">↓</span></a>
 </section>
 
-<article class="poem-page featured">
-  <header class="poem-head">
-    <p class="kicker">Bài mới nhất</p>
-    <h2 class="poem-title"><a href="{{ latest.url | relative_url }}">{{ latest.title }}</a></h2>
-  </header>
-  <div class="poem">{{ latest.content }}</div>
-  <footer class="poem-foot">
-    <p class="signature">{{ site.author }}</p>
-    <p class="written">Sáng tác {% include vn-date.html date=latest.date %}</p>
-  </footer>
-</article>
+<section class="collection" id="tho">
+  <div class="collection-head">
+    <h2>Danh sách thơ</h2>
+    <label class="search">
+      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.6 10.8l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+      <input class="js-search" data-items=".lantern" data-groups=".lantern-year" type="search" placeholder="Tìm tên bài hoặc câu thơ…" aria-label="Tìm bài thơ" autocomplete="off">
+    </label>
+  </div>
 
-<section class="index">
-  <h2 class="index-title">Mục lục</h2>
+  {%- assign n = 0 %}
   {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
   {%- for y in years %}
-  <div class="index-year">
-    <h3>{{ y.name }}</h3>
-    <ol>
+  <div class="lantern-year">
+    <h3><span>{{ y.name }}</span></h3>
+    <div class="lantern-grid">
       {%- for post in y.items %}
-      {%- assign first = post.excerpt | strip_html | strip | newline_to_br | split: "<br />" | first | strip %}
-      <li>
-        <a href="{{ post.url | relative_url }}">
-          <span class="t">{{ post.title }}</span>
-          <span class="l">{{ first }}…</span>
-        </a>
-        <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d/%m/%Y" }}</time>
-      </li>
+      {%- assign lines = post.excerpt | strip_html | strip | newline_to_br | split: "<br />" %}
+      <a class="lantern" href="{{ post.url | relative_url }}" data-index="{{ n }}"
+         data-search="{{ post.title | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
+        <span class="lamp" aria-hidden="true"></span>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include vn-date.html date=post.date %}</time>
+        <h4>{{ post.title }}</h4>
+        <p>{% for l in lines limit: 2 %}{{ l | strip }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}…</p>
+      </a>
+      <template class="poem-tpl" data-index="{{ n }}" data-url="{{ post.url | relative_url }}" data-title="{{ post.title | escape }} | {{ site.title }}">
+        {% include poem-box.html poem=post tag="h2" %}
+      </template>
+      {%- assign n = n | plus: 1 %}
       {%- endfor %}
-    </ol>
+    </div>
   </div>
   {%- endfor %}
+  <p class="empty" hidden>Không tìm thấy bài thơ nào.</p>
 </section>
+
+<div class="lightbox" role="dialog" aria-modal="true" aria-label="Đọc thơ" hidden>
+  <button class="icon-btn lb-close" type="button" aria-label="Đóng">✕</button>
+  <button class="lb-nav lb-prev" type="button" aria-label="Bài trước">‹</button>
+  <div class="lb-stage"></div>
+  <button class="lb-nav lb-next" type="button" aria-label="Bài sau">›</button>
+</div>

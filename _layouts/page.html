@@ -1,7 +1,13 @@
 ---
 layout: default
 ---
-<article class="page">
-  <h1 class="page-title">{{ page.title }}</h1>
-  <div class="prose">{{ content }}</div>
-</article>
+<div class="poem-page">
+  <article class="lantern-box prose-box">
+    <div class="hanging" aria-hidden="true">{% include lantern.svg %}</div>
+    <header class="box-head">
+      <h1 class="poem-title">{{ page.title }}</h1>
+      <span class="divider" aria-hidden="true"></span>
+    </header>
+    <div class="prose">{{ content }}</div>
+  </article>
+</div>

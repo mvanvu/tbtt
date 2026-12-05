@@ -1,43 +1,27 @@
-<div class="sidebar-inner">
-  <a class="brand" href="{{ '/' | relative_url }}">
-    <span class="logo" aria-hidden="true">T</span>
-    <span class="brand-text">
-      <strong>{{ site.title }}</strong>
-      <em>thơ {{ site.author }}</em>
-    </span>
-  </a>
-
-  <label class="list-search">
-    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.6 10.8l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
-    <input id="poem-search" type="search" placeholder="Tìm bài thơ…" aria-label="Tìm bài thơ" autocomplete="off">
-  </label>
-
-  <nav class="poem-list" aria-label="Danh sách thơ">
-    <p class="list-head">Danh sách thơ <span>{{ site.posts.size }}</span></p>
-    {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-    {%- for y in years %}
-    <section class="list-year">
-      <h3>{{ y.name }}</h3>
-      <ol>
-        {%- for post in y.items %}
-        <li data-search="{{ post.title | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
-          <a href="{{ post.url | relative_url }}"{% if page.url == post.url %} aria-current="page"{% endif %}>
-            <span class="t">{{ post.title }}</span>
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m" }}</time>
-          </a>
-        </li>
-        {%- endfor %}
-      </ol>
-    </section>
-    {%- endfor %}
-    <p class="no-result" id="no-result" hidden>Không tìm thấy bài thơ nào.</p>
-  </nav>
-
-  <div class="sidebar-foot">
-    <a href="{{ '/gioi-thieu/' | relative_url }}"{% if page.url == '/gioi-thieu/' %} aria-current="page"{% endif %}>Giới thiệu</a>
-    <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
-    <button class="theme-toggle" type="button" aria-label="Đổi giao diện sáng/tối" title="Đổi giao diện sáng/tối">
-      <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M12 3a9 9 0 1 0 9 9c0-.46-.04-.92-.1-1.36a5.39 5.39 0 0 1-4.4 2.26 5.4 5.4 0 0 1-3.14-9.8c-.44-.06-.9-.1-1.36-.1z"/></svg>
-    </button>
-  </div>
+<div class="drawer-head">
+  <h2>Danh sách thơ <span>{{ site.posts.size }}</span></h2>
+  <button class="icon-btn js-close-drawer" type="button" aria-label="Đóng danh sách">✕</button>
 </div>
+<label class="search">
+  <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.6 10.8l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
+  <input class="js-search" data-items=".drawer-list li" data-groups=".drawer-year" type="search" placeholder="Tìm tên bài hoặc câu thơ…" aria-label="Tìm bài thơ" autocomplete="off">
+</label>
+<nav class="drawer-list" aria-label="Danh sách thơ">
+  {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
+  {%- for y in years %}
+  <section class="drawer-year">
+    <h3>{{ y.name }}</h3>
+    <ol>
+      {%- for post in y.items %}
+      <li data-search="{{ post.title | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
+        <a href="{{ post.url | relative_url }}"{% if page.url == post.url %} aria-current="page"{% endif %}>
+          <span>{{ post.title }}</span>
+          <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m" }}</time>
+        </a>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+  <p class="empty" hidden>Không tìm thấy bài thơ nào.</p>
+</nav>
