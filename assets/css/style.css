@@ -1,13 +1,13 @@
 :root {
   --bg-1: #ffffff;
-  --bg-2: #f9fafc;
-  --bg-3: #eff2f7;
+  --bg-2: #fbfcfe;
+  --bg-3: #f3f6fa;
   --ink: #3b3036;
   --ink-2: #6e6168;
   --ink-3: #a1959b;
   --rose: #d9467a;
   --rose-2: #ee86a7;
-  --rose-soft: rgba(217, 70, 122, .1);
+  --rose-soft: rgba(217, 70, 122, .08);
   --line: rgba(120, 110, 130, .16);
   --paper: rgba(255, 255, 255, .82);
   --script: "Dancing Script", cursive;
@@ -26,7 +26,7 @@ body {
 }
 a { color: inherit; text-decoration: none; }
 :focus-visible { outline: 2px solid var(--rose-2); outline-offset: 3px; border-radius: 8px; }
-::selection { background: #ffd0de; color: var(--ink); }
+::selection { background: #fde2ea; color: var(--ink); }
 
 /* ---------- Cherry-blossom scene ---------- */
 .scene {
@@ -35,10 +35,9 @@ a { color: inherit; text-decoration: none; }
     radial-gradient(ellipse 70% 50% at 50% 0%, #ffffff 0%, transparent 70%),
     linear-gradient(170deg, var(--bg-1) 0%, var(--bg-2) 45%, var(--bg-3) 100%);
 }
-.glow { position: absolute; border-radius: 50%; filter: blur(60px); opacity: .55; }
-.g1 { width: 40vw; height: 40vw; left: -12vw; bottom: -14vw; background: #ffe1ea; }
-.g2 { width: 34vw; height: 34vw; right: -10vw; top: 34vh; background: #fff3c9; }
-.g3 { width: 30vw; height: 30vw; left: 35vw; top: 40vh; background: #eef3fb; opacity: .9; }
+.landscape { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50vh; object-fit: cover; object-position: center bottom; }
+.scene::after { content: ""; position: absolute; left: 0; right: 0; bottom: 30vh; height: 22vh; background: linear-gradient(#fff0, #fff9 60%, #fff0); }
+.landscape { -webkit-mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); mask-image: linear-gradient(to bottom, transparent 0%, #000 30%); }
 .branch { position: absolute; top: -18px; width: clamp(260px, 38vw, 560px); height: auto; filter: drop-shadow(0 8px 14px rgba(120, 50, 80, .12)); }
 .b-left { left: -40px; }
 .b-right { right: -40px; transform: scaleX(-1) rotate(2deg); transform-origin: top center; width: clamp(220px, 30vw, 460px); opacity: .95; }
@@ -123,7 +122,7 @@ a { color: inherit; text-decoration: none; }
 .toc-year ol { list-style: none; margin: 0; padding: 0; }
 .toc-item { break-inside: avoid; }
 .toc-item a { display: flex; align-items: baseline; gap: .8rem; padding: .55rem .4rem; border-radius: 12px; transition: background .2s; }
-.toc-item a:hover { background: rgba(255, 214, 226, .45); }
+.toc-item a:hover { background: rgba(236, 241, 248, .8); }
 .petal {
   flex: none; width: 9px; height: 12px; translate: 0 -.05rem;
   background: linear-gradient(160deg, #ffd3e0, var(--rose-2));
@@ -177,7 +176,7 @@ a { color: inherit; text-decoration: none; }
 .prose a { color: var(--rose); }
 .prose blockquote {
   margin: 2rem 0; padding: 1.25rem 1.5rem; border-radius: 18px; border-left: 3px solid var(--rose-2);
-  background: rgba(255, 228, 236, .55); font-style: italic; color: var(--ink);
+  background: #f5f7fb; font-style: italic; color: var(--ink);
 }
 .prose blockquote p { margin: 0; }
 
@@ -211,8 +210,8 @@ body.no-scroll { overflow: hidden; }
   backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
   transform: translateX(105%); transition: transform .35s cubic-bezier(.2, .8, .2, 1);
 }
-body.drawer-open .drawer { transform: none; box-shadow: -30px 0 60px rgba(140, 50, 90, .2); }
-.scrim { position: fixed; inset: 0; z-index: 35; background: rgba(120, 60, 90, .2); }
+body.drawer-open .drawer { transform: none; box-shadow: -30px 0 60px rgba(60, 70, 90, .15); }
+.scrim { position: fixed; inset: 0; z-index: 35; background: rgba(60, 70, 90, .18); }
 .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 0 .25rem; }
 .drawer-head h2 { margin: 0; font: 700 1.9rem/1 var(--script); color: var(--rose); }
 .drawer-head h2 span { font: 400 .75rem var(--sans); color: var(--ink-3); vertical-align: middle; }
@@ -224,8 +223,8 @@ body.drawer-open .drawer { transform: none; box-shadow: -30px 0 60px rgba(140, 5
   padding: .45rem .7rem; border-radius: 10px; font: 500 1.12rem/1.35 var(--serif); color: var(--ink-2);
   transition: background .2s, color .2s;
 }
-.drawer-year a:hover { background: rgba(255, 214, 226, .5); color: var(--ink); }
-.drawer-year a[aria-current="page"] { background: rgba(255, 214, 226, .8); color: var(--rose); }
+.drawer-year a:hover { background: rgba(236, 241, 248, .9); color: var(--ink); }
+.drawer-year a[aria-current="page"] { background: #eef2f8; color: var(--rose); }
 .drawer-year time { flex: none; font: 300 .74rem var(--sans); color: var(--ink-3); }
 
 /* ---------- Footer ---------- */
