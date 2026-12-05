@@ -1,8 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 620 420">
 <defs>
-<radialGradient id="pa" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ffd3e0"/><stop offset="1" stop-color="#f6a3bd"/></radialGradient>
-<radialGradient id="pb" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff6f9"/><stop offset=".55" stop-color="#ffc2d4"/><stop offset="1" stop-color="#ee86a7"/></radialGradient>
-<radialGradient id="bud" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#e0668f"/></radialGradient>
+<radialGradient id="pa" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff"/><stop offset=".55" stop-color="#ffd3e0"/><stop offset="1" stop-color="#f6a3bd"/></radialGradient><radialGradient id="pb" cx="50%" cy="50%" r="60%"><stop offset="0" stop-color="#fff6f9"/><stop offset=".55" stop-color="#ffc2d4"/><stop offset="1" stop-color="#ee86a7"/></radialGradient><radialGradient id="bud" cx="40%" cy="35%" r="70%"><stop offset="0" stop-color="#ffd0de"/><stop offset="1" stop-color="#e0668f"/></radialGradient>
+
 <symbol id="fl" overflow="visible">
 <path d="M0 0 C -7 -6, -8 -15, -3 -19 L 0 -16 L 3 -19 C 8 -15, 7 -6, 0 0 Z" transform="rotate(0)"/><path d="M0 0 C -7 -6, -8 -15, -3 -19 L 0 -16 L 3 -19 C 8 -15, 7 -6, 0 0 Z" transform="rotate(72)"/><path d="M0 0 C -7 -6, -8 -15, -3 -19 L 0 -16 L 3 -19 C 8 -15, 7 -6, 0 0 Z" transform="rotate(144)"/><path d="M0 0 C -7 -6, -8 -15, -3 -19 L 0 -16 L 3 -19 C 8 -15, 7 -6, 0 0 Z" transform="rotate(216)"/><path d="M0 0 C -7 -6, -8 -15, -3 -19 L 0 -16 L 3 -19 C 8 -15, 7 -6, 0 0 Z" transform="rotate(288)"/>
 <circle r="3.2" fill="#e05a85"/>

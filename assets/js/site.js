@@ -10,7 +10,7 @@
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var petals = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var colors = ["#ffc9d8", "#f9b1c6", "#ffdbe5", "#f497b3"];
+    var colors = ["#ffc9d8", "#f9b1c6", "#f497b3", "#ffe27a", "#ffd34d", "#f7c325"];
     var spawn = function (anywhere) {
       return {
         x: Math.random() * w,
