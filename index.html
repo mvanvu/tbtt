@@ -17,36 +17,25 @@ title: Tự Bút Thi Tập
     <p>{{ site.posts.size }} bài thơ, từ {{ site.posts.last.date | date: "%Y" }} đến {{ site.posts.first.date | date: "%Y" }}</p>
     <label class="search">
       <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M10 4a6 6 0 1 0 3.6 10.8l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0 0 10 4zm0 2a4 4 0 1 1 0 8 4 4 0 0 1 0-8z"/></svg>
-      <input class="js-search" data-items=".toc-item" data-groups=".toc-year" type="search" placeholder="Tìm tên bài hoặc câu thơ…" aria-label="Tìm bài thơ" autocomplete="off">
+      <input class="js-search" data-items=".toc-item" type="search" placeholder="Tìm tên bài hoặc câu thơ…" aria-label="Tìm bài thơ" autocomplete="off">
     </label>
   </div>
 
-  {%- assign n = 0 %}
-  {%- assign years = site.posts | group_by_exp: "p", "p.date | date: '%Y'" %}
-  <div class="toc">
-  {%- for y in years %}
-    <section class="toc-year">
-      <h3>{{ y.name }}</h3>
-      <ol>
-        {%- for post in y.items %}
-        {%- assign first = post.excerpt | strip_html | strip | newline_to_br | split: "<br />" | first | strip %}
-        <li class="toc-item" data-search="{{ post.title | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
-          <a href="{{ post.url | relative_url }}" data-index="{{ n }}">
-            <span class="petal" aria-hidden="true"></span>
-            <span class="toc-text">
-              <span class="toc-title">{{ post.title }}</span>
-              <span class="toc-line">{{ first }}…</span>
-            </span>
-            <time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: "%d.%m" }}</time>
-          </a>
-          <template class="poem-tpl" data-index="{{ n }}" data-url="{{ post.url | relative_url }}" data-title="{{ post.title | escape }} | {{ site.title }}">
-            {% include poem-box.html poem=post tag="h2" %}
-          </template>
-        </li>
-        {%- assign n = n | plus: 1 %}
-        {%- endfor %}
-      </ol>
-    </section>
+  <div class="glass-grid">
+  {%- for post in site.posts %}
+    {%- assign n = forloop.index0 %}
+    {%- assign k = n | modulo: 3 | plus: 2 %}
+    {%- assign lines = post.excerpt | strip_html | strip | newline_to_br | split: "<br />" %}
+    <article class="toc-item glass" data-search="{{ post.title | escape }} {{ post.content | strip_html | normalize_whitespace | escape }}">
+      <a href="{{ post.url | relative_url }}" data-index="{{ n }}">
+        <h3>{{ post.title }}</h3>
+        <p>{% for l in lines limit: k %}{{ l | strip }}{% unless forloop.last %}<br>{% endunless %}{% endfor %}…</p>
+        <time datetime="{{ post.date | date_to_xmlschema }}">{% include vn-date.html date=post.date %}</time>
+      </a>
+      <template class="poem-tpl" data-index="{{ n }}" data-url="{{ post.url | relative_url }}" data-title="{{ post.title | escape }} | {{ site.title }}">
+        {% include poem-box.html poem=post tag="h2" %}
+      </template>
+    </article>
   {%- endfor %}
   </div>
   <p class="empty" hidden>Không tìm thấy bài thơ nào.</p>
