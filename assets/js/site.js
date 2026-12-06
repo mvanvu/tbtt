@@ -10,7 +10,7 @@
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var petals = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var colors = ["#ffc9d8", "#f9b1c6", "#f497b3", "#ffe27a", "#ffd34d", "#f7c325"];
+    var colors = ["#ffe4ec", "#ffd3df", "#fbc4d3", "#fff3f6"];
     var spawn = function (anywhere) {
       return {
         x: Math.random() * w,
@@ -29,7 +29,7 @@
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(42, Math.round(w / 34));
+      var count = Math.min(26, Math.round(w / 55));
       petals = [];
       for (var i = 0; i < count; i++) petals.push(spawn(true));
     };

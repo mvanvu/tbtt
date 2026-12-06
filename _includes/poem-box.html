@@ -1,6 +1,5 @@
 {%- assign p = include.poem -%}
 <article class="paper">
-  {% include sprig.svg %}
   <header class="box-head">
     <p class="eyebrow">{{ p.date | date: "%Y" }}</p>
     <{{ include.tag | default: 'h1' }} class="poem-title">{{ p.title }}</{{ include.tag | default: 'h1' }}>
