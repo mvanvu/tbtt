@@ -1,7 +1,6 @@
 ---
 title: "Hoa Lục Bình"
 date: 2010-05-25 17:21:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/lenh-enh-dong-chay.html
 ---
 
 Xanh xanh giữa con kênh bé nhỏ

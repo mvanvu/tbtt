@@ -1,7 +1,6 @@
 ---
 title: "Đi Tìm Tình Yêu"
 date: 2010-05-05 21:44:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/i-tim-tinh-yeu_05.html
 ---
 
 Ta muốn nhìn vào thực tại từ sâu thẳm

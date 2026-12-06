@@ -4,8 +4,7 @@ title: Giới thiệu
 permalink: /gioi-thieu/
 ---
 
-**Tự Bút Thi Tập** là nơi lưu giữ những bài thơ của **Vũ Giáo Chủ** — những dòng tâm sự viết trên đường đời, từ những ngày đầu của blog
-[“Gió Phương Xa”](https://vnthienthu.blogspot.com/) năm 2010 cho đến hôm nay.
+**Tự Bút Thi Tập** là nơi lưu giữ những bài thơ của **Vũ Giáo Chủ** — những dòng tâm sự viết trên đường đời, từ năm 2010 cho đến hôm nay.
 
 Ở đây có nỗi nhớ quê nhà trên chuyến xe ngày về, có cơn mưa chiều thứ bảy, có tiếng lòng của người lữ hành
 và những mộng ước về một vùng trời bình yên.
@@ -17,4 +16,4 @@ và những mộng ước về một vùng trời bình yên.
 >
 > — *Lữ Hành*, 2012
 
-Mỗi bài thơ đều giữ nguyên ngày sáng tác như khi được đăng lần đầu.
+Mỗi bài thơ đều ghi ngày sáng tác.

@@ -1,7 +1,6 @@
 ---
 title: "Mơ Một Vùng Trời Bình Yên"
 date: 2010-05-10 19:32:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/mo-mot-vung-troi-binh-yen.html
 ---
 
 Ở một nơi có trăng soi mặt nước

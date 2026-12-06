@@ -1,7 +1,6 @@
 ---
 title: "Ngại ngùng"
 date: 2012-03-10 14:29:00 +0700
-original_url: https://vnthienthu.blogspot.com/2012/03/man-em-buong-tha-xe-chieu-khong-ngoan.html
 ---
 
 Màn đêm buông thả xế chiều không ngoảnh mặt

@@ -5,92 +5,88 @@
   var $ = function (s, r) { return (r || document).querySelector(s); };
   var $$ = function (s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); };
 
-  /* ---------- Falling cherry-blossom petals ---------- */
-  var canvas = $(".petals");
+  /* ---------- Starry sky with shooting stars ---------- */
+  var canvas = $(".sky");
+  var flash = $(".flash");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var petals = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var colors = ["#ff4fd8", "#ff7ab8", "#4ff3ff", "#b18cff"];
-    var spawn = function (anywhere) {
-      return {
-        x: Math.random() * w,
-        y: anywhere ? Math.random() * h : -20,
-        r: Math.random() * 5 + 5,
-        vy: Math.random() * .5 + .35,
-        vx: Math.random() * .4 + .15,
-        rot: Math.random() * Math.PI * 2,
-        vr: (Math.random() - .5) * .03,
-        flip: Math.random() * Math.PI * 2,
-        sway: Math.random() * 1.5 + .5,
-        c: colors[Math.floor(Math.random() * colors.length)]
-      };
-    };
+    var stars = [], meteors = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var tints = ["255,255,255", "255,214,246", "214,251,255", "232,220,255"];
     var resize = function () {
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(30, Math.round(w / 48));
-      petals = [];
-      for (var i = 0; i < count; i++) petals.push(spawn(true));
-    };
-    var drawPetal = function (p) {
-      ctx.save();
-      ctx.translate(p.x, p.y);
-      ctx.rotate(p.rot);
-      ctx.scale(1, Math.abs(Math.cos(p.flip)) * .6 + .4);
-      ctx.beginPath();
-      ctx.moveTo(0, -p.r);
-      ctx.bezierCurveTo(p.r * .9, -p.r * .6, p.r * .7, p.r * .7, 0, p.r);
-      ctx.bezierCurveTo(-p.r * .7, p.r * .7, -p.r * .9, -p.r * .6, 0, -p.r);
-      ctx.fillStyle = p.c;
-      ctx.shadowColor = p.c;
-      ctx.shadowBlur = 12;
-      ctx.globalAlpha = .75;
-      ctx.fill();
-      ctx.restore();
-    };
-    var t = 0;
-    var tick = function () {
-      t += 1;
-      ctx.clearRect(0, 0, w, h);
-      for (var i = 0; i < petals.length; i++) {
-        var p = petals[i];
-        if (!reduceMotion) {
-          p.y += p.vy;
-          p.x += p.vx + Math.sin((t + i * 40) / 90) * .35 * p.sway;
-          p.rot += p.vr;
-          p.flip += .02;
-          if (p.y > h + 20 || p.x > w + 20) { petals[i] = spawn(false); petals[i].x = Math.random() * w * 1.1 - w * .2; }
+      var count = Math.round((w * h) / 1100);
+      stars = [];
+      for (var i = 0; i < count; i++) {
+        var big = Math.random() < .05;
+        var x = Math.random() * w, y = Math.random() * h;
+        if (Math.random() < .4) {
+          // milky way: a soft diagonal band across the sky
+          var u = Math.random(), off = (Math.random() + Math.random() + Math.random() - 1.5) * h * .12;
+          x = u * w; y = h * .85 - u * h * .75 + off;
         }
-        drawPetal(p);
+        stars.push({
+          x: x, y: y,
+          r: big ? Math.random() * 1.3 + 1.2 : Math.random() * 1 + .3,
+          a: Math.random() * .45 + .55, s: Math.random() * .003 + .0008, p: Math.random() * 6.3,
+          c: tints[Math.floor(Math.random() * tints.length)], big: big
+        });
       }
-      if (!reduceMotion) requestAnimationFrame(tick);
+    };
+    var spawnMeteor = function () {
+      var fromLeft = Math.random() < .5;
+      var speed = Math.random() * 6 + 9;
+      var ang = (Math.random() * 18 + 18) * Math.PI / 180;
+      meteors.push({
+        x: fromLeft ? Math.random() * w * .5 : w * .5 + Math.random() * w * .5,
+        y: Math.random() * h * .35,
+        vx: (fromLeft ? 1 : -1) * Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+        life: 0, max: Math.random() * 30 + 45, len: Math.random() * 120 + 160,
+        c: Math.random() < .5 ? "255,120,230" : "120,245,255"
+      });
+      if (flash) {
+        flash.classList.remove("on");
+        void flash.offsetWidth;
+        flash.classList.add("on");
+      }
+      setTimeout(spawnMeteor, 2000 + Math.random() * 4000);
+    };
+    var draw = function (t) {
+      ctx.clearRect(0, 0, w, h);
+      for (var i = 0; i < stars.length; i++) {
+        var st = stars[i];
+        var alpha = reduceMotion ? st.a : st.a * (.55 + .45 * Math.sin(t * st.s + st.p));
+        ctx.beginPath();
+        ctx.arc(st.x, st.y, st.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(" + st.c + "," + alpha.toFixed(3) + ")";
+        ctx.shadowBlur = st.big ? 8 : 0;
+        ctx.shadowColor = "rgba(" + st.c + ",.9)";
+        ctx.fill();
+      }
+      for (var j = meteors.length - 1; j >= 0; j--) {
+        var m = meteors[j];
+        m.life++; m.x += m.vx; m.y += m.vy;
+        var k = m.life / m.max, fade = k < .15 ? k / .15 : 1 - (k - .15) / .85;
+        var sp = Math.hypot(m.vx, m.vy), tx = m.x - m.vx / sp * m.len, ty = m.y - m.vy / sp * m.len;
+        var g = ctx.createLinearGradient(m.x, m.y, tx, ty);
+        g.addColorStop(0, "rgba(255,255,255," + fade + ")");
+        g.addColorStop(.25, "rgba(" + m.c + "," + fade * .8 + ")");
+        g.addColorStop(1, "rgba(" + m.c + ",0)");
+        ctx.shadowBlur = 16; ctx.shadowColor = "rgba(" + m.c + ",1)";
+        ctx.strokeStyle = g; ctx.lineWidth = 3; ctx.lineCap = "round";
+        ctx.beginPath(); ctx.moveTo(m.x, m.y); ctx.lineTo(tx, ty); ctx.stroke();
+        ctx.beginPath(); ctx.arc(m.x, m.y, 3.2, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255,255,255," + fade + ")"; ctx.fill();
+        if (m.life >= m.max) meteors.splice(j, 1);
+      }
+      ctx.shadowBlur = 0;
+      if (!reduceMotion) requestAnimationFrame(draw);
     };
     resize();
     window.addEventListener("resize", resize);
-    requestAnimationFrame(tick);
-  }
-
-  /* ---------- Poem list drawer ---------- */
-  var drawer = $("#drawer");
-  var openBtn = $(".js-open-drawer");
-  var scrim = $(".scrim");
-  var setDrawer = function (open) {
-    body.classList.toggle("drawer-open", open);
-    scrim.hidden = !open;
-    openBtn.setAttribute("aria-expanded", String(open));
-    if (open) {
-      drawer.removeAttribute("inert");
-      var cur = $('a[aria-current="page"]', drawer);
-      if (cur) cur.scrollIntoView({ block: "center" });
-      setTimeout(function () { $(".js-search", drawer).focus({ preventScroll: true }); }, 50);
-    } else {
-      drawer.setAttribute("inert", "");
-    }
-  };
-  if (drawer && openBtn) {
-    openBtn.addEventListener("click", function () { setDrawer(!body.classList.contains("drawer-open")); });
-    $$(".js-close-drawer").forEach(function (el) { el.addEventListener("click", function () { setDrawer(false); }); });
+    requestAnimationFrame(draw);
+    if (!reduceMotion) setTimeout(spawnMeteor, 1200);
   }
 
   /* ---------- Accent-insensitive search ---------- */
@@ -98,7 +94,7 @@
     return s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d");
   };
   $$(".js-search").forEach(function (input) {
-    var scope = input.closest(".drawer, .collection") || document;
+    var scope = input.closest(".collection") || document;
     var items = $$(input.dataset.items, scope);
     var groups = $$(input.dataset.groups, scope);
     var empty = $(".empty", scope);
@@ -179,7 +175,4 @@
     });
   }
 
-  document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && body.classList.contains("drawer-open")) setDrawer(false);
-  });
 })();

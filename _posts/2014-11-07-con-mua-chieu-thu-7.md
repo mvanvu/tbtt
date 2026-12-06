@@ -1,7 +1,6 @@
 ---
 title: "Cơn mưa chiều thứ 7"
 date: 2014-11-07 15:38:00 +0700
-original_url: https://vnthienthu.blogspot.com/2014/11/con-mua-chieu-thu-7.html
 ---
 
 Trên đường xe tấp nập

@@ -1,7 +1,6 @@
 ---
 title: "Tâm sự người say"
 date: 2012-03-13 06:23:00 +0700
-original_url: https://vnthienthu.blogspot.com/2012/03/tam-su-nguoi-say.html
 ---
 
 ngồi giữa phố xá đông người qua lại

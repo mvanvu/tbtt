@@ -1,7 +1,6 @@
 ---
 title: "Nỗi Lòng Người Đơn Độc"
 date: 2010-05-06 15:05:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/noi-long-nguoi-on-oc.html
 ---
 
 Là ai không một cái tên để gọi

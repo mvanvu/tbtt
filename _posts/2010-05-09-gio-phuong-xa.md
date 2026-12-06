@@ -1,7 +1,6 @@
 ---
 title: "Gió Phương Xa"
 date: 2010-05-09 00:06:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/gio-phuong-xa.html
 ---
 
 Vẫn chiếc bóng năm nào lẩn quẩn

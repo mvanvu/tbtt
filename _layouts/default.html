@@ -6,32 +6,18 @@
 <body class="layout-{{ page.layout }}">
   <div class="scene" aria-hidden="true">
     <span class="aurora a1"></span><span class="aurora a2"></span><span class="aurora a3"></span>
-    <div class="grid-floor"></div>
-    <canvas class="petals"></canvas>
+    <div class="milky"></div>
+    <canvas class="sky"></canvas>
+    <div class="moon"><span class="halo"></span></div>
+    <div class="flash"></div>
   </div>
-
-  <header class="topbar">
-    <a class="brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
-    <nav>
-      <a href="{{ '/gioi-thieu/' | relative_url }}">Giới thiệu</a>
-      <button class="list-btn js-open-drawer" type="button" aria-controls="drawer" aria-expanded="false">
-        <svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true"><path fill="currentColor" d="M4 6h16v2H4zm0 5h16v2H4zm0 5h10v2H4z"/></svg>
-        <span>Danh sách thơ</span>
-      </button>
-    </nav>
-  </header>
-
-  <aside class="drawer" id="drawer" aria-label="Danh sách thơ" inert>
-    {% include poem-list.html %}
-  </aside>
-  <div class="scrim js-close-drawer" hidden></div>
 
   <main class="main">
     {{ content }}
   </main>
 
   <footer class="site-footer">
-    <p><a href="{{ '/feed.xml' | relative_url }}">RSS</a> · <a href="https://vnthienthu.blogspot.com/">Blog cũ “Gió Phương Xa”</a></p>
+    <p><a href="{{ '/' | relative_url }}">Trang chủ</a> · <a href="{{ '/gioi-thieu/' | relative_url }}">Giới thiệu</a> · <a href="{{ '/feed.xml' | relative_url }}">RSS</a></p>
   </footer>
   <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
 </body>

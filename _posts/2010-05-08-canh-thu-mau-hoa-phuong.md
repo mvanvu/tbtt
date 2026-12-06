@@ -1,7 +1,6 @@
 ---
 title: "Cánh Thư Màu Hoa Phượng"
 date: 2010-05-08 12:08:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/canh-thu-mau-hoa-phuong.html
 ---
 
 Cho tôi hỏi một điều về ngày thơ nắng hạ

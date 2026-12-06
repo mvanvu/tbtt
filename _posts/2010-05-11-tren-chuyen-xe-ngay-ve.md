@@ -1,7 +1,6 @@
 ---
 title: "Trên Chuyến Xe Ngày Về"
 date: 2010-05-11 13:54:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/tren-chuyen-xa-ngay-ve.html
 ---
 
 Trên chuyến xe ngày về

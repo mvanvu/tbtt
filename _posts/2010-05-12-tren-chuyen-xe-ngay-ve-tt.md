@@ -1,7 +1,6 @@
 ---
 title: "Trên Chuyến Xe Ngày Về (TT)"
 date: 2010-05-12 00:05:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/tren-chuyen-xe-ngay-ve-tt.html
 ---
 
 Xe cứ chạy dài hoài không xiết

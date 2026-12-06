@@ -1,6 +1,6 @@
 # Tự Bút Thi Tập
 
-Tuyển tập thơ của **Vũ Giáo Chủ**, chuyển từ blog [“Gió Phương Xa”](https://vnthienthu.blogspot.com/) sang GitHub Pages.
+Tuyển tập thơ của **Vũ Giáo Chủ**.
 
 🌐 **Trang thơ:** https://mvanvu.github.io/tbtt/
 

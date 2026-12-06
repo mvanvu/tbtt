@@ -1,7 +1,6 @@
 ---
 title: "Ngày Tận Thế"
 date: 2010-05-06 21:32:00 +0700
-original_url: https://vnthienthu.blogspot.com/2010/05/ngay-tan.html
 ---
 
 Ngày trái đất ngừng quay
