@@ -10,7 +10,7 @@
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
     var petals = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
-    var colors = ["#ffe4ec", "#ffd3df", "#fbc4d3", "#fff3f6"];
+    var colors = ["#ff4fd8", "#ff7ab8", "#4ff3ff", "#b18cff"];
     var spawn = function (anywhere) {
       return {
         x: Math.random() * w,
@@ -29,7 +29,7 @@
       w = canvas.clientWidth; h = canvas.clientHeight;
       canvas.width = w * dpr; canvas.height = h * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var count = Math.min(26, Math.round(w / 55));
+      var count = Math.min(30, Math.round(w / 48));
       petals = [];
       for (var i = 0; i < count; i++) petals.push(spawn(true));
     };
@@ -43,7 +43,9 @@
       ctx.bezierCurveTo(p.r * .9, -p.r * .6, p.r * .7, p.r * .7, 0, p.r);
       ctx.bezierCurveTo(-p.r * .7, p.r * .7, -p.r * .9, -p.r * .6, 0, -p.r);
       ctx.fillStyle = p.c;
-      ctx.globalAlpha = .85;
+      ctx.shadowColor = p.c;
+      ctx.shadowBlur = 12;
+      ctx.globalAlpha = .75;
       ctx.fill();
       ctx.restore();
     };
