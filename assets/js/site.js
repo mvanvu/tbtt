@@ -10,7 +10,7 @@
   var flash = $(".flash");
   if (canvas && canvas.getContext) {
     var ctx = canvas.getContext("2d");
-    var stars = [], meteors = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    var stars = [], meteors = [], comets = [], w = 0, h = 0, dpr = Math.min(window.devicePixelRatio || 1, 2);
     var tints = ["255,255,255", "255,214,246", "214,251,255", "232,220,255"];
     var resize = function () {
       w = canvas.clientWidth; h = canvas.clientHeight;
@@ -19,7 +19,7 @@
       var count = Math.round((w * h) / 1100);
       stars = [];
       for (var i = 0; i < count; i++) {
-        var big = Math.random() < .05;
+        var big = Math.random() < .035;
         var x = Math.random() * w, y = Math.random() * h;
         if (Math.random() < .4) {
           // milky way: a soft diagonal band across the sky
@@ -63,6 +63,51 @@
         ctx.shadowBlur = st.big ? 8 : 0;
         ctx.shadowColor = "rgba(" + st.c + ",.9)";
         ctx.fill();
+        if (st.big) {
+          var fl = st.r * (5 + 4 * Math.sin(t * st.s * 1.7 + st.p));
+          ctx.strokeStyle = "rgba(" + st.c + "," + (alpha * .7).toFixed(3) + ")";
+          ctx.lineWidth = .8;
+          ctx.beginPath();
+          ctx.moveTo(st.x - fl, st.y); ctx.lineTo(st.x + fl, st.y);
+          ctx.moveTo(st.x, st.y - fl); ctx.lineTo(st.x, st.y + fl);
+          ctx.stroke();
+        }
+      }
+      for (var c = comets.length - 1; c >= 0; c--) {
+        var cm = comets[c];
+        cm.life++; cm.x += cm.vx; cm.y += cm.vy;
+        var ck = cm.life / cm.max, cf = ck < .1 ? ck / .1 : ck > .8 ? (1 - ck) / .2 : 1;
+        var csp = Math.hypot(cm.vx, cm.vy), ux = cm.vx / csp, uy = cm.vy / csp;
+        var ex = cm.x - ux * cm.len, ey = cm.y - uy * cm.len;
+        var tail = ctx.createLinearGradient(cm.x, cm.y, ex, ey);
+        tail.addColorStop(0, "rgba(255,255,255," + cf + ")");
+        tail.addColorStop(.15, "rgba(" + cm.c + "," + cf * .85 + ")");
+        tail.addColorStop(1, "rgba(" + cm.c + ",0)");
+        ctx.save();
+        ctx.shadowBlur = 30; ctx.shadowColor = "rgba(" + cm.c + ",1)";
+        ctx.fillStyle = tail;
+        ctx.beginPath();
+        ctx.moveTo(cm.x - uy * 5, cm.y + ux * 5);
+        ctx.lineTo(ex - uy * 26, ey + ux * 26);
+        ctx.lineTo(ex + uy * 26, ey - ux * 26);
+        ctx.lineTo(cm.x + uy * 5, cm.y - ux * 5);
+        ctx.closePath(); ctx.fill();
+        var head = ctx.createRadialGradient(cm.x, cm.y, 0, cm.x, cm.y, 22);
+        head.addColorStop(0, "rgba(255,255,255," + cf + ")");
+        head.addColorStop(.3, "rgba(" + cm.c + "," + cf * .8 + ")");
+        head.addColorStop(1, "rgba(" + cm.c + ",0)");
+        ctx.fillStyle = head;
+        ctx.beginPath(); ctx.arc(cm.x, cm.y, 22, 0, Math.PI * 2); ctx.fill();
+        ctx.restore();
+        if (Math.random() < .6) cm.dust.push({ x: cm.x, y: cm.y, vx: -ux * .6 + (Math.random() - .5) * .6, vy: -uy * .6 + (Math.random() - .5) * .6, a: cf });
+        for (var d = cm.dust.length - 1; d >= 0; d--) {
+          var du = cm.dust[d];
+          du.x += du.vx; du.y += du.vy; du.a -= .015;
+          if (du.a <= 0) { cm.dust.splice(d, 1); continue; }
+          ctx.fillStyle = "rgba(255,240,255," + du.a.toFixed(3) + ")";
+          ctx.fillRect(du.x, du.y, 1.6, 1.6);
+        }
+        if (cm.life >= cm.max) comets.splice(c, 1);
       }
       for (var j = meteors.length - 1; j >= 0; j--) {
         var m = meteors[j];
@@ -83,10 +128,57 @@
       ctx.shadowBlur = 0;
       if (!reduceMotion) requestAnimationFrame(draw);
     };
+    var spawnComet = function () {
+      var fromLeft = Math.random() < .5, speed = Math.random() * 1.2 + 2.2;
+      var ang = (Math.random() * 14 + 10) * Math.PI / 180;
+      comets.push({
+        x: fromLeft ? -60 : w + 60, y: Math.random() * h * .3 + 20,
+        vx: (fromLeft ? 1 : -1) * Math.cos(ang) * speed, vy: Math.sin(ang) * speed,
+        life: 0, max: Math.round((w + 120) / (Math.cos(ang) * speed)), len: Math.random() * 120 + 260,
+        c: ["255,120,230", "120,245,255", "190,160,255"][Math.floor(Math.random() * 3)], dust: []
+      });
+      setTimeout(spawnComet, 9000 + Math.random() * 7000);
+    };
     resize();
     window.addEventListener("resize", resize);
     requestAnimationFrame(draw);
-    if (!reduceMotion) setTimeout(spawnMeteor, 1200);
+    if (!reduceMotion) { setTimeout(spawnMeteor, 1200); setTimeout(spawnComet, 2500); }
+  }
+
+  /* ---------- Fireflies over the night garden ---------- */
+  var ff = $(".fireflies");
+  if (ff && ff.getContext && !reduceMotion) {
+    var fctx = ff.getContext("2d"), flies = [], fw = 0, fh = 0, fdpr = Math.min(window.devicePixelRatio || 1, 2);
+    var fresize = function () {
+      fw = ff.clientWidth; fh = ff.clientHeight;
+      ff.width = fw * fdpr; ff.height = fh * fdpr;
+      fctx.setTransform(fdpr, 0, 0, fdpr, 0, 0);
+      flies = [];
+      for (var i = 0; i < Math.round(fw / 40); i++) {
+        flies.push({ x: Math.random() * fw, y: fh * .35 + Math.random() * fh * .65, a: Math.random() * 6.3, s: Math.random() * .4 + .2, p: Math.random() * 6.3,
+          c: Math.random() < .6 ? "220,255,150" : "150,245,255" });
+      }
+    };
+    var fdraw = function (t) {
+      fctx.clearRect(0, 0, fw, fh);
+      for (var i = 0; i < flies.length; i++) {
+        var f = flies[i];
+        f.a += (Math.random() - .5) * .3;
+        f.x += Math.cos(f.a) * f.s; f.y += Math.sin(f.a) * f.s * .6;
+        if (f.x < 0) f.x = fw; if (f.x > fw) f.x = 0;
+        if (f.y < fh * .3) f.y = fh * .3; if (f.y > fh) f.y = fh * .3;
+        var glow = .35 + .65 * Math.max(0, Math.sin(t / 600 + f.p));
+        var g = fctx.createRadialGradient(f.x, f.y, 0, f.x, f.y, 9);
+        g.addColorStop(0, "rgba(" + f.c + "," + glow + ")");
+        g.addColorStop(1, "rgba(" + f.c + ",0)");
+        fctx.fillStyle = g;
+        fctx.beginPath(); fctx.arc(f.x, f.y, 9, 0, Math.PI * 2); fctx.fill();
+      }
+      requestAnimationFrame(fdraw);
+    };
+    fresize();
+    window.addEventListener("resize", fresize);
+    requestAnimationFrame(fdraw);
   }
 
   /* ---------- Accent-insensitive search ---------- */

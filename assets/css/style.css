@@ -45,6 +45,8 @@ a { color: inherit; text-decoration: none; }
   100% { transform: translate(-4vw, 8vh) scale(.95); }
 }
 .sky { position: absolute; inset: 0; width: 100%; height: 100%; }
+.garden { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 44vh; object-fit: cover; object-position: center bottom; }
+.fireflies { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 50vh; }
 .moon {
   position: absolute; top: 9vh; right: 10vw; width: clamp(80px, 11vw, 150px); aspect-ratio: 1; border-radius: 50%;
   background:
